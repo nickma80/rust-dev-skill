@@ -1,0 +1,21 @@
+{
+  "skillOverrides": {
+    "rust-analyze-req": "on",
+    "rust-ddd": "on",
+    "rust-analyze-design": "on",
+    "rust-task": "on",
+    "rust-database": "on",
+    "rust-migrate": "on",
+    "rust-gen": "on",
+    "rust-gen-test": "on",
+    "rust-review": "on",
+    "rust-deploy": "on",
+    "rust-common": "on",
+    "rust-fix": "on",
+    "rust-change": "on",
+    "rust-refactor": "on",
+    "rust-optimize": "on",
+    "rust-sync-doc": "on",
+    "rust-resume": "on"
+  }
+}
