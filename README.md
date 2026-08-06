@@ -10,7 +10,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 ```
 
 - 简单 CRUD 可跳过 rust-ddd，需求确认后直接进入技术方案设计
-- rust-milestone 是代码开发执行器：按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代，调用 rust-database / rust-gen / rust-gen-test / rust-review 完成实现
+- rust-milestone 是代码开发执行器：按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代；每个里程碑完成经「/rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个
 
 ## 命令一览
 
@@ -22,7 +22,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 | /rust-ddd | 阶段二（复杂域） | DDD 业务建模：限界上下文、聚合、事件、仓储抽象 |
 | /rust-analyze-design | 阶段三 | 技术方案设计：架构选型、SeaORM 表设计、接口、代码结构 |
 | /rust-task | 阶段四 | 开发计划：任务文档初始化、拆分、状态维护、恢复 |
-| /rust-milestone | 阶段五 | 里程碑迭代开发：一个迭代实现一个里程碑 |
+| /rust-milestone | 阶段五 | 里程碑迭代开发：一个迭代一个里程碑，通过质量门禁（生成测试 + 代码审查）并提交 Git 后进入下一个 |
 | /rust-deploy | 阶段六 | 容器部署：Dockerfile、docker-compose、Nginx |
 
 ### 里程碑内开发工具（由 /rust-milestone 调用）
@@ -31,8 +31,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 |------|--------|------|
 | /rust-database · /rust-migrate | 里程碑一 | SeaORM 建模与迁移（统一入口） |
 | /rust-gen | 里程碑二~四 | 代码生成：Entity/Domain/Repository/Service/Handler/DTO |
-| /rust-gen-test | 里程碑五 | 测试生成：单元测试、mock 测试、集成测试 |
-| /rust-review | 里程碑五 | 代码审查：编译检查、规范、安全、性能 |
+| /rust-gen-test · /rust-review | 每个里程碑（质量门禁） | 生成测试 + 代码审查；通过后才可提交 Git |
 
 ### 支撑命令
 
@@ -75,7 +74,7 @@ rust-dev-skills/
 - **DDD 贯穿**：需求文档含领域概念初识（统一语言/候选实体/状态机/规则归属），是 rust-ddd 的直接输入；领域层零框架依赖，`reconstitute()` 明确重建语义
 - **SeaORM 一体化**：状态列强制 `DeriveActiveEnum`；数据库建模与迁移合并为统一入口（rust-database），表结构变更必须新增迁移文件
 - **Rust 规范内嵌**：`Result`/`Option`/panic 决策表、跨 `.await` Send 规则、所有权即封装、tracing 结构化日志、配置文件优先于环境变量
-- **里程碑迭代开发**：像线下迭代一样一个迭代实现一个里程碑，支持中断恢复
+- **里程碑迭代开发**：一个迭代实现一个里程碑；每个里程碑完成「生成测试 + 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个，支持中断恢复
 - **支持多种应用类型**：Web API（Axum）、终端 TUI（Ratatui）、CLI（clap）、库（Library）、消息/任务消费者
 
 ## 使用方式
@@ -83,7 +82,7 @@ rust-dev-skills/
 1. **需求开始**：`/rust-analyze-req` 创建任务文档并澄清需求（已有 PRD 时自动走快速入口）
 2. **建模与方案**：复杂域先 `/rust-ddd`，再 `/rust-analyze-design`
 3. **拆分任务**：`/rust-task` 生成任务清单
-4. **迭代开发**：`/rust-milestone` 逐个实现里程碑
+4. **迭代开发**：`/rust-milestone` 逐个实现里程碑（每个里程碑完成生成测试、代码审查、通过后提交 Git）
 5. **部署上线**：`/rust-deploy` 生成容器部署配置
 
 ## 全局约定

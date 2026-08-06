@@ -10,7 +10,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 ```
 
 > 说明：简单 CRUD（无状态流转、无跨实体不变量、单上下文）可跳过 rust-ddd，需求确认后直接进入 rust-analyze-design。
-> rust-milestone 是代码开发执行器：内部按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代，调用 rust-database / rust-gen / rust-gen-test / rust-review 完成具体实现。
+> rust-milestone 是代码开发执行器：内部按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代，调用 rust-database / rust-gen 完成实现；每个里程碑完成经「/rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个。
 
 全程支撑：rust-common（公共规范）、rust-fix（Bug修复）、rust-change（需求变更）、rust-refactor（代码重构）、rust-optimize（持续优化）、rust-sync-doc（文档同步）、rust-resume（恢复开发）。
 
@@ -36,7 +36,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 | [/rust-ddd](commands/rust-ddd.md) | 阶段二（复杂域） | DDD 业务建模：领域模型、聚合、限界上下文 |
 | [/rust-analyze-design](commands/rust-analyze-design.md) | 阶段三 | 技术方案设计：架构选型、数据库、接口、代码结构 |
 | [/rust-task](commands/rust-task.md) | 阶段四 | 开发计划：初始化任务文档、拆分任务清单、状态维护 |
-| [/rust-milestone](commands/rust-milestone.md) | 阶段五 | 里程碑迭代开发：按阶段逐个实现，内部调用建模/生成/测试/审查 |
+| [/rust-milestone](commands/rust-milestone.md) | 阶段五 | 里程碑迭代开发：一个迭代一个里程碑，每个里程碑完成「生成测试 + 代码审查 + 通过后提交 Git」再进入下一个 |
 | [/rust-deploy](commands/rust-deploy.md) | 阶段六 | 容器部署：Dockerfile、docker-compose、Nginx |
 
 ### 里程碑内开发工具（由 /rust-milestone 按里程碑调用）
@@ -45,8 +45,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 |------|--------|------|
 | [/rust-database](commands/rust-database.md) · [/rust-migrate](commands/rust-migrate.md) | 里程碑一 | SeaORM 建模与迁移：实体、关系、连接池、事务 + 迁移文件、执行、回滚 |
 | [/rust-gen](commands/rust-gen.md) | 里程碑二~四 | 代码生成：Entity/Domain/Repository/Handler/DTO |
-| [/rust-gen-test](commands/rust-gen-test.md) | 里程碑五 | 测试生成：单元测试、集成测试 |
-| [/rust-review](commands/rust-review.md) | 里程碑五 | 代码审查：编译检查、规范、安全、性能、输出报告 |
+| [/rust-gen-test](commands/rust-gen-test.md) · [/rust-review](commands/rust-review.md) | 每个里程碑（质量门禁） | 生成测试 + 代码审查；通过（cargo test 全绿、审查通过）后才可提交 Git |
 
 ### 支撑命令
 
@@ -69,7 +68,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 | [rust-analyze-req](skills/rust-analyze-req/SKILL.md) | 需求开始阶段，理解业务、澄清细节、输出需求文档 |
 | [rust-analyze-design](skills/rust-analyze-design/SKILL.md) | 方案设计阶段，架构选型、数据库/接口/结构设计 |
 | [rust-task](skills/rust-task/SKILL.md) | 全流程任务文档：初始化、拆分、状态维护、恢复 |
-| [rust-milestone](skills/rust-milestone/SKILL.md) | 里程碑迭代开发：一个迭代实现一个阶段，内部调用建模/生成/测试/审查 |
+| [rust-milestone](skills/rust-milestone/SKILL.md) | 里程碑迭代开发：一个迭代实现一个阶段，每个里程碑完成「生成测试 + 代码审查 + 提交 Git」质量门禁 |
 | [rust-database](skills/rust-database/SKILL.md) · [rust-migrate](skills/rust-migrate/SKILL.md) | SeaORM 建模与迁移：实体建模、关系映射、连接池、事务、sea-orm-cli 迁移 |
 | [rust-gen](skills/rust-gen/SKILL.md) | 按方案生成代码骨架：Entity/Model/Repository/Service/Handler/DTO |
 | [rust-gen-test](skills/rust-gen-test/SKILL.md) | 生成单元测试与集成测试 |
