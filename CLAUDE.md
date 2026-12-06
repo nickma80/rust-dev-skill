@@ -10,7 +10,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 ```
 
 > 说明：简单 CRUD（无状态流转、无跨实体不变量、单上下文）可跳过 rust-ddd，需求确认后直接进入 rust-analyze-design。
-> rust-milestone 是代码开发执行器：内部按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代，调用 rust-database / rust-gen 完成实现；每个里程碑完成经「/rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个。
+> rust-milestone 是代码开发执行器：内部按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代，调用 rust-database / rust-gen 完成实现；每个里程碑完成经「需求覆盖核对 + /rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个。
 
 全程支撑：rust-common（公共规范）、rust-fix（Bug修复）、rust-change（需求变更）、rust-refactor（代码重构）、rust-optimize（持续优化）、rust-sync-doc（文档同步）、rust-resume（恢复开发）。
 
@@ -25,6 +25,14 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
   2. **部署环境差异**：端口、数据库连接串、日志级别等由部署环境注入的差异项
 - 配置结构体统一 `serde::Deserialize` + `Clone`，经 `Arc<T>` 共享（见 rust-common）
 - 容器部署时业务配置通过 volume 挂载配置文件，环境变量只做敏感信息与端口注入（见 rust-deploy）
+
+### 需求追溯（需求追溯矩阵）
+
+- 需求文档为每条需求分配稳定 ID：`FR-xxx` 功能需求、`BR-xxx` 业务规则、`NFR-xxx` 非功能需求、`AC-xxx` 验收标准，并输出第 11 章需求条目索引
+- 领域模型输出第 7 章需求-领域映射；技术方案输出第 9 章需求覆盖对照
+- 任务文档维护「需求追溯矩阵」（需求ID → 任务项 → 里程碑 → 测试/验证 → 状态），覆盖未达 100% 阻塞进入开发，缺口必须询问用户
+- 里程碑与代码审查按矩阵校验覆盖；需求变更经 /rust-change 维护 ID 与矩阵
+- 详细规范：`skills/rust-common/references/traceability.md`
 
 ## 命令索引
 

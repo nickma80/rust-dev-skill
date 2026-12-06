@@ -151,6 +151,8 @@ impl Order {
 - [ ] 状态流转是否用枚举 + 命令方法表达？
 - [ ] 业务规则是否返回领域错误而非 panic？
 
+> **追溯要求**：业务规则必须继承需求文档的 `BR-xxx` 编号；发现未编号规则时，先回填需求文档（第 3/6.4 章 + 第 11 章索引）再建模，详见 [需求追溯规范](../rust-common/references/traceability.md)。
+
 ---
 
 ## Step 4: 设计领域事件
@@ -253,6 +255,12 @@ impl OrderRepository for SeaOrderRepository {
 - 命令方法签名与状态机（Mermaid stateDiagram）
 - 领域事件清单
 - 仓储抽象接口
+- **需求-领域映射（FR/BR → 聚合/命令方法/领域事件/仓储）**
+
+**追溯校验（确认前必须通过）**：
+- 需求文档第 11 章中的全部 `BR` 均已映射归属，无无归属规则
+- 相关 `FR` 均已映射到领域承载点
+- 未映射规则必须回需求文档回填编号或补充建模，**未完成不得请求确认**
 
 **同步更新任务文档**：
 - 产物清单记录领域模型文档路径
@@ -270,6 +278,7 @@ impl OrderRepository for SeaOrderRepository {
 1. 限界上下文划分是否合理？
 2. 聚合边界与业务规则归属是否正确？
 3. 是否有遗漏的业务规则或状态流转？
+4. 需求-领域映射是否覆盖全部 BR 与相关 FR（无无归属规则）？
 
 确认后我将进入技术方案设计（/rust-analyze-design）。
 ```
@@ -295,6 +304,7 @@ impl OrderRepository for SeaOrderRepository {
 | 场景 | 引用 |
 |------|------|
 | 需求文档 | rust-analyze-req |
+| 需求追溯规范（ID/矩阵/门禁） | rust-common → references/traceability.md |
 | 领域类型与错误设计 | rust-common → references/errors.md |
 | 仓储实现（SeaORM） | rust-database |
 | 项目结构（VSA、crate 划分） | rust-analyze-design |

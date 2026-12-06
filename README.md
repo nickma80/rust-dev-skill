@@ -10,7 +10,7 @@ rust-analyze-req（需求分析）→ rust-ddd（DDD 业务建模，仅复杂域
 ```
 
 - 简单 CRUD 可跳过 rust-ddd，需求确认后直接进入技术方案设计
-- rust-milestone 是代码开发执行器：按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代；每个里程碑完成经「/rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个
+- rust-milestone 是代码开发执行器：按里程碑（数据库与基础设施 → 领域与数据访问层 → DTO → 用例与接口 → 测试与质量保证）逐个迭代；每个里程碑完成经「需求覆盖核对 + /rust-gen-test 生成测试 + /rust-review 代码审查 + cargo test 全绿」质量门禁后提交 Git（一个里程碑一次提交），再进入下一个
 
 ## 命令一览
 
@@ -54,7 +54,7 @@ rust-dev-skills/
 ├── settings.json        # 技能启用配置
 ├── commands/            # 命令定义（17 个）
 └── skills/              # 技能实现（18 个）
-    ├── rust-common/     #   公共规范 + 5 个深度参考（错误/异步/所有权/响应/事务）
+    ├── rust-common/     #   公共规范 + 6 个深度参考（错误/异步/所有权/响应/事务/追溯）
     ├── rust-ddd/        #   DDD 建模 + 领域模型模板 + 构造块/反模式参考
     ├── rust-analyze-req/ #  需求分析 + 需求文档模板（含领域概念初识）
     ├── rust-analyze-design/ # 技术方案 + 方案文档模板
@@ -71,6 +71,7 @@ rust-dev-skills/
 
 ## 核心特性
 
+- **需求追溯矩阵**：需求文档按 FR/BR/NFR/AC 编号并输出第 11 章索引，领域模型/技术方案给出覆盖对照，任务文档汇总追溯矩阵；覆盖率未达 100% 阻塞进入开发，里程碑与审查按矩阵校验，防止需求在阶段推进中丢失
 - **DDD 贯穿**：需求文档含领域概念初识（统一语言/候选实体/状态机/规则归属），是 rust-ddd 的直接输入；领域层零框架依赖，`reconstitute()` 明确重建语义
 - **SeaORM 一体化**：状态列强制 `DeriveActiveEnum`；数据库建模与迁移合并为统一入口（rust-database），表结构变更必须新增迁移文件
 - **Rust 规范内嵌**：`Result`/`Option`/panic 决策表、跨 `.await` Send 规则、所有权即封装、tracing 结构化日志、配置文件优先于环境变量
